@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Cá Nhân</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- TỰ ĐỘNG CĂN CHỈNH TOÀN TRANG --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- THANH MENU TRÊN CÙNG (HEADER) --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 60px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .logo-text {
+            font-family: 'Itim', cursive;
+            font-size: 1.8rem;
+            color: #d65a80;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .nav-item a {
+            text-decoration: none;
+            color: #555555;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item a:hover {
+            color: #d65a80;
+            background-color: #fdf2f4;
+        }
+
+        /* Nút "Trang chủ" được tô màu tím hồng nổi bật */
+        .nav-item.active a {
+            background-color: #e5bef0;
+            color: #613475;
+        }
+
+        /* --- PHẦN NỀN MÀU HỒNG (HERO SECTION) --- */
+        .hero-section {
+            flex: 1;
+            background: linear-gradient(to bottom, #f5b0cb 0%, #fbc2eb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        /* Các bông hoa đào mờ trang trí xung quanh */
+        .hero-section::before, .hero-section::after {
+            content: '🌸';
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.2;
+        }
+        .hero-section::before { top: 20%; left: 10%; transform: rotate(-15deg); }
+        .hero-section::after { bottom: 30%; right: 12%; transform: rotate(25deg); }
+
+        .content-container {
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Vòng tròn hoa anh đào ở giữa */
+        .avatar-circle {
+            width: 140px;
+            height: 140px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            margin: 0 auto 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+
+        .avatar-circle svg {
+            width: 70px;
+            height: 70px;
+        }
+
+        /* Tên tiêu đề chữ nghệ thuật viết tay lớn */
+        .main-title {
+            font-family: 'Itim', cursive;
+            font-size: 3.8rem;
+            margin-bottom: 20px;
+            font-weight: normal;
+            text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Các dòng chữ phụ mô tả */
+        .sub-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            opacity: 0.95;
+            letter-spacing: 0.3px;
+        }
+
+        .desc-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+            opacity: 0.85;
+            margin-bottom: 35px;
+        }
+
+        /* Nút Khám phá ngay màu kem lá cây nhạt xinh xắn */
+        .btn-explore {
+            background-color: #eff7ea;
+            color: #527a43;
+            border: none;
+            padding: 12px 35px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-explore:hover {
+            transform: translateY(-2px);
+            background-color: #e5f2de;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Hiệu ứng hiện hình mượt mà khi load trang */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tự động tối ưu giao diện khi thu nhỏ màn hình hoặc xem bằng điện thoại */
+        @media (max-width: 768px) {
+            .header { flex-direction: column; gap: 15px; padding: 15px; }
+            .nav-menu { flex-wrap: wrap; justify-content: center; }
+            .main-title { font-size: 2.5rem; }
+            .sub-title { font-size: 1rem; }
+            .desc-text { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#e85a82" d="M50,42C47,24,32,28,40,45C22,41,21,57,38,57C23,65,31,79,46,68C45,86,61,82,56,65C71,73,76,57,59,54C75,44,66,31,52,41C52,41,51,42,50,42Z"/>
+                <circle cx="50" cy="54" r="5" fill="#ffffff" />
+            </svg>
+            <span class="logo-text">Portfolio</span>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item active"><a href="#">Trang chủ</a></li>
+            <li class="nav-item"><a href="#">Giới thiệu</a></li>
+            <li class="nav-item"><a href="#">NV1</a></li>
+            <li class="nav-item"><a href="#">NV2</a></li>
+            <li class="nav-item"><a href="#">NV3</a></li>
+            <li class="nav-item"><a href="#">NV4</a></li>
+            <li class="nav-item"><a href="#">NV5</a></li>
+            <li class="nav-item"><a href="#">NV6</a></li>
+            <li class="nav-item"><a href="#">Tổng kết</a></li>
+        </ul>
+    </header>
+
+    <main class="hero-section">
+        <div class="content-container">
+            
+            <div class="avatar-circle">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#e85a82" d="M50,42C47,24,32,28,40,45C22,41,21,57,38,57C23,65,31,79,46,68C45,86,61,82,56,65C71,73,76,57,59,54C75,44,66,31,52,41C52,41,51,42,50,42Z"/>
+                    <circle cx="50" cy="54" r="5" fill="#ffffff" />
+                </svg>
+            </div>
+
+            <h1 class="main-title">Portfolio Đào Thị Hà My</h1>
+            
+            <p class="sub-title">Bài tập dự án cá nhân - Ứng dụng Công nghệ Thông tin</p>
+            <p class="desc-text">Trình bày kết quả học tập và kỹ năng số đã được rèn luyện</p>
+            
+            <button class="btn-explore">
+                Khám phá ngay <span style="color: #e85a82; font-size: 0.9rem;">💕</span>
+            </button>
+            
+        </div>
+    </main>
+
+</body>
+</html>
